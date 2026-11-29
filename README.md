@@ -27,10 +27,11 @@ Editing / Development
   - index.html, experience.html, work.html, notes.html: page markup
   - styles.css, site.js: shared by all four pages, one copy on purpose
   - assets/: images, favicon, and resume PDF
-- After editing any page, run `python scripts/check_shape.py`. It enforces the entry, card and
-  log shapes, checks every tag is closed and every internal anchor resolves, catches em and en
-  dashes, and fails if this file or CLAUDE.md states a page count that is not the real one. On a
-  clean run it prints each page's word count.
+- After editing any page or styles.css, run `python scripts/check_shape.py`. It enforces the
+  entry, card and log shapes, checks every tag is closed and every internal anchor resolves,
+  catches em and en dashes, fails if this file or CLAUDE.md states a page count that is not the
+  real one, and holds DESIGN.md's two floors (muted text at 4.5:1 on the darker paper, no text
+  under 11px). On a clean run it prints each page's word count.
 - For live-reload during edits, use the "Live Server" VS Code extension or any static server with watch capability.
 
 Deployment

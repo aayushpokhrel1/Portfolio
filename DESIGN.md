@@ -131,7 +131,7 @@ A warm, low-chroma paper palette with a single deep green that does all the poin
 ### Named Rules
 **The One Pen Rule.** Forest is the only colour that points. If something needs emphasis and is not a label, rule or current state, it gets ink or inversion, not green.
 
-**The Graphite Floor Rule.** Graphite must hold 4.5:1 on Deep Paper, the darker of the two paper tones. Any change to `--muted` or `--bg-2` is checked against that pair first.
+**The Graphite Floor Rule.** Graphite must hold 4.5:1 on Deep Paper, the darker of the two paper tones. `scripts/check_shape.py` fails if a change to `--muted` or `--bg-2` breaks it.
 
 ## Typography
 
@@ -150,7 +150,7 @@ A warm, low-chroma paper palette with a single deep green that does all the poin
 - **Small label** (mono, 11px, 0.1em, uppercase): tags, link rows, dates, captions, status pills. 11px is the floor; nothing renders smaller.
 
 ### Named Rules
-**The Eleven Floor Rule.** No text below 11px. Tags and labels were 9 to 10px and read as noise; at 11px they still sit back but can be read.
+**The Eleven Floor Rule.** No text below 11px. Tags and labels were 9 to 10px and read as noise; at 11px they still sit back but can be read. `scripts/check_shape.py` fails on any smaller `font-size`.
 
 **The Name Gets the Serif Rule.** Serif is for proper names and headings. Prose, numbers and controls stay mono.
 

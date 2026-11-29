@@ -186,6 +186,32 @@ for doc in ("README.md", "CLAUDE.md"):
         for m in re.finditer(near, prose):
             bad(doc, 'says "%s" but there are %d pages' % (m.group(0).strip(), len(PAGES)))
 
+
+# ---- styles.css: the two numeric floors DESIGN.md states ----
+# Both were broken until 2026-11-26 with nothing to catch it: --muted sat at 4.3:1 on --bg-2
+# (AA wants 4.5:1) and tags and labels were 9 to 10px. A rule in DESIGN.md alone is not
+# re-read before the next colour or size tweak; this is.
+css = io.open(os.path.join(ROOT, "styles.css"), encoding="utf-8").read()
+# Comments out first: the --muted comment quotes "--bg-2: #726d67", which read as a token.
+css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+def luminance(hexcode):
+    rgb = [int(hexcode[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    rgb = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+tokens = dict(re.findall(r"--([a-z0-9-]+):[ ]*#([0-9a-fA-F]{6})", css))
+if "muted" in tokens and "bg-2" in tokens:
+    hi, lo = sorted((luminance(tokens["muted"]), luminance(tokens["bg-2"])), reverse=True)
+    ratio = (hi + 0.05) / (lo + 0.05)
+    if ratio < 4.5:
+        bad("styles.css", "--muted on --bg-2 is %.2f:1, below the 4.5:1 floor in DESIGN.md" % ratio)
+else:
+    bad("styles.css", "--muted or --bg-2 is no longer a hex token; update this check")
+for px in re.findall(r"font-size:[ ]*([0-9.]+)px", css):
+    if float(px) < 11:
+        bad("styles.css", "font-size %spx is below the 11px floor in DESIGN.md" % px)
+
 if fail:
     print("FAIL (%d)" % len(fail))
     for f in fail:
