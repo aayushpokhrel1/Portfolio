@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>Projects · Aayush Pokhrel</title>
-  <meta name="description" content="Fourteen projects by Aayush Pokhrel, with measured figures from each repository: Enamel Vault (run as Enamel Vault LLC), Playstat, Budgerr, a from-scratch C++ chess engine, SEC 10-K RAG, three DNA computing papers, and more."/>
+  <meta name="description" content="Ten projects by Aayush Pokhrel, with measured figures from each repository: Enamel Vault (run as Enamel Vault LLC), Playstat, Budgerr, a from-scratch C++ chess engine, SEC 10-K RAG, three DNA computing papers, and more."/>
   <link rel="canonical" href="https://aayushpokhrel1.github.io/Portfolio/work.html"/>
 
   <!-- Icons & browser chrome -->
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://aayushpokhrel1.github.io/Portfolio/work.html"/>
   <meta property="og:title" content="Projects · Aayush Pokhrel"/>
-  <meta property="og:description" content="Fourteen projects by Aayush Pokhrel, with measured figures from each repository: Enamel Vault (run as Enamel Vault LLC), Playstat, Budgerr, a from-scratch C++ chess engine, SEC 10-K RAG, three DNA computing papers, and more."/>
+  <meta property="og:description" content="Ten projects by Aayush Pokhrel, with measured figures from each repository: Enamel Vault (run as Enamel Vault LLC), Playstat, Budgerr, a from-scratch C++ chess engine, SEC 10-K RAG, three DNA computing papers, and more."/>
   <meta property="og:image" content="https://aayushpokhrel1.github.io/Portfolio/assets/og-image.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
@@ -25,7 +25,7 @@
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Projects · Aayush Pokhrel"/>
-  <meta name="twitter:description" content="Fourteen projects by Aayush Pokhrel, with measured figures from each repository: Enamel Vault (run as Enamel Vault LLC), Playstat, Budgerr, a from-scratch C++ chess engine, SEC 10-K RAG, three DNA computing papers, and more."/>
+  <meta name="twitter:description" content="Ten projects by Aayush Pokhrel, with measured figures from each repository: Enamel Vault (run as Enamel Vault LLC), Playstat, Budgerr, a from-scratch C++ chess engine, SEC 10-K RAG, three DNA computing papers, and more."/>
   <meta name="twitter:image" content="https://aayushpokhrel1.github.io/Portfolio/assets/og-image.png"/>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -490,111 +490,108 @@
         </div>
       </div>
 
-      <div class="project" id="continuation-pipeline">
+      <div class="project" id="claude-code-stack">
         <span class="project-num">08</span>
         <div>
-          <h3 class="project-title">Continuation Pipeline</h3>
+          <h3 class="project-title">A Claude Code Stack: Five Public Tools</h3>
           <p class="project-desc">
-            Secure phone-to-workstation access to a coding agent, so a build that starts at my
-            desk can continue from the bus. Everything rides a private Tailscale (WireGuard)
-            mesh: no port forwarding, no firewall holes, and nothing exposed to the public
-            internet.
+            Five public tools that make up the setup I build with. One makes Claude Code
+            cheaper, one gives it a memory, one puts it on my phone, one makes what it builds
+            look right, and one watches all of it.
           </p>
           <ul class="project-points">
             <li>
-              <strong>The terminal path</strong> is OpenSSH plus a persistent tmux session for
-              full shell control, with cross-platform setup scripts for Linux, macOS and Windows
-              with WSL that handle the traps, including Windows OpenSSH silently ignoring
-              per-user keys for administrator accounts.
+              <strong>The phone reaches the whole stack.</strong> Continuation's
+              terminal path is a tmux session on the workstation, so from a phone I get the same
+              delegate worker and the same write-capable vault, over Tailscale with no open
+              ports.
             </li>
             <li>
-              <strong>The app path</strong> is a self-hosted TypeScript bridge (about 1.7k lines)
-              driving the agent through the Claude Agent SDK in headless streaming mode, serving
-              an installable PWA bound only to the Tailscale interface behind a bearer token.
+              <strong>Design is decided in the session and typed elsewhere.</strong>
+              Design Pipeline offers to hand its approved edits to the delegate worker. The design
+              skills still decide every change, and the session reviews each diff before it
+              lands.
             </li>
             <li>
-              Three tool-approval modes, Web Push with deep links when the agent needs a
-              decision, durable per-repo sessions with history replay and auto-reconnect on
-              foreground, and inline rendered diffs for every file edit.
+              <strong>Every repo files its lessons in one vault.</strong> Each one's
+              <code>CLAUDE.md</code> sends a lesson that generalises to the Obsidian vault
+              Knowledge sets up, and Knowledge ships the paths-only <code>vault-note.py</code>
+              writer because note text on a command line once got executed.
             </li>
             <li>
-              A real xterm.js terminal attached to the live tmux session, with the pane's
-              scrollback replayed on attach so you land on history rather than a blank screen.
+              <strong>Four install the same way,</strong> with a bash script and a PowerShell
+              script per repo; Knowledge's and Design Pipeline's installers run for real in CI on
+              Linux and Windows. wipboard installs from PyPI instead, with <code>uv</code> or
+              <code>pipx</code>.
             </li>
           </ul>
+          <dl class="stack-repos">
+            <div id="delegation-pipeline">
+              <dt><a href="https://github.com/aayushpokhrel1/delegation-pipeline" target="_blank" rel="noopener noreferrer">Delegation Pipeline</a></dt>
+              <dd>
+                Hands diff-checkable work from a paid session to free or cheap models; the worker
+                edits files but cannot run shell or git. A public benchmark of nine tasks
+                measures a median 85.6% fewer orchestrator tokens. 56 tests on Linux and Windows.
+              </dd>
+            </div>
+            <div id="knowledge-pipeline">
+              <dt><a href="https://github.com/aayushpokhrel1/knowledge-pipeline" target="_blank" rel="noopener noreferrer">Knowledge Pipeline</a></dt>
+              <dd>
+                One command installs Obsidian, Graphify and claude-obsidian and wires them into
+                Claude Code, past the WSL permission trap. Its <code>/project-scaffold</code>
+                skill writes a new repo's docs, plus a test that fails once the handover passes
+                200 lines.
+              </dd>
+            </div>
+            <div id="continuation-pipeline">
+              <dt><a href="https://github.com/aayushpokhrel1/continuation-pipeline" target="_blank" rel="noopener noreferrer">Continuation Pipeline</a></dt>
+              <dd>
+                Claude Code from a phone over a private Tailscale mesh: SSH and tmux, or a PWA
+                bridge on the Agent SDK with 56 tests. The terminal path and the bridge's first
+                two stages are checked on a real iPhone; push and the live terminal are not yet.
+              </dd>
+            </div>
+            <div id="design-pipeline">
+              <dt><a href="https://github.com/aayushpokhrel1/Design-Pipeline" target="_blank" rel="noopener noreferrer">Design Pipeline</a></dt>
+              <dd>
+                Critiques how a frontend looks and feels, then fixes it with impeccable, Emil
+                Kowalski's skills and ui-ux-pro-max, holding no design rules of its own. 18 tests,
+                and two real runs so far, both a Refresh: this site and Enamel Vault.
+              </dd>
+            </div>
+            <div id="wipboard">
+              <dt><a href="https://github.com/aayushpokhrel1/wipboard" target="_blank" rel="noopener noreferrer">wipboard</a></dt>
+              <dd>
+                A board for the repos you forgot about. It reads branch, last commit and unpushed
+                work out of git, so the only thing you type is a project's stage. On PyPI as
+                0.1.0, with 68 tests and no dependencies in the CLI.
+              </dd>
+            </div>
+          </dl>
+          <div class="project-gallery">
+            <figure class="project-shot project-shot-wide">
+              <a class="shot-link" href="assets/stack-wipboard-board.svg" target="_blank" rel="noopener noreferrer">
+                <img src="assets/stack-wipboard-board.svg" alt="wipboard printing a board of eight projects, each with a stage, how long ago it was last committed to, and flags for suspect, stuck, uncommitted and unpushed work." loading="lazy" decoding="async" width="717" height="258"/>
+              </a>
+              <figcaption>wipboard's board, real output from test repos</figcaption>
+            </figure>
+          </div>
           <div class="project-tags">
-            <span>TypeScript</span><span>Node.js</span><span>Tailscale</span>
-            <span>WebSockets</span><span>PWA</span><span>Agent SDK</span>
+            <span>Claude Code</span><span>Python</span><span>TypeScript</span>
+            <span>Tailscale</span><span>Obsidian</span><span>PyPI</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/aayushpokhrel1/continuation-pipeline" target="_blank" rel="noopener noreferrer">View code</a>
+            <a href="https://github.com/aayushpokhrel1/delegation-pipeline/blob/master/bench/RESULTS.md" target="_blank" rel="noopener noreferrer">The benchmark</a>
+            <a href="https://pypi.org/project/wipboard/" target="_blank" rel="noopener noreferrer">wipboard on PyPI</a>
+            <a href="notes.html#decoy-copies-of-a-skill-broke">Field logs</a>
           </div>
         </div>
       </div>
 
       <div class="also">
         <p class="also-label">Also</p>
-        <div class="also-item" id="delegation-pipeline">
-          <span class="also-num">09</span>
-          <div>
-            <h3 class="also-title">Delegation Pipeline</h3>
-            <p class="also-desc">
-              A zero-dependency Python CLI that offloads token-heavy grunt work from a paid
-              Claude Code session to free or cheap models over any OpenAI-compatible endpoint.
-              The worker reads, searches, and edits files but cannot run shell or git by design,
-              so every change is reviewed as a diff before commit. About 3.6k lines with 80
-              pytest cases, and a benchmark in the repo that measures roughly 86% of the
-              orchestrator's tokens saved per task.
-            </p>
-            <div class="project-tags">
-              <span>Python</span><span>CLI</span><span>LLMs</span><span>Claude Code</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/aayushpokhrel1/delegation-pipeline" target="_blank" rel="noopener noreferrer">View code</a>
-            </div>
-          </div>
-        </div>
-        <div class="also-item" id="knowledge-pipeline">
-          <span class="also-num">10</span>
-          <div>
-            <h3 class="also-title">Knowledge Pipeline</h3>
-            <p class="also-desc">
-              A one-command, opinionated setup for a local-first knowledge stack: Obsidian plus
-              Graphify plus claude-obsidian, wired into Claude Code and past the Windows/WSL
-              permission gotcha that trips most people up, so the tools work together instead of
-              needing to be debugged into place.
-            </p>
-            <div class="project-tags">
-              <span>Shell</span><span>Obsidian</span><span>Graphify</span><span>Claude Code</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/aayushpokhrel1/knowledge-pipeline" target="_blank" rel="noopener noreferrer">View code</a>
-            </div>
-          </div>
-        </div>
-        <div class="also-item" id="design-pipeline">
-          <span class="also-num">11</span>
-          <div>
-            <h3 class="also-title">Design Pipeline</h3>
-            <p class="also-desc">
-              An invoke-only Claude Code skill, /design-pipeline, that reviews a frontend you
-              already built, both how it looks and how it feels to use, and presents an ordered
-              fix list. Nothing is edited until you approve it. It holds no design rules of its
-              own: one routing table sends each finding to the specialist skill best suited to
-              it (impeccable, Emil Kowalski's motion skills, ui-ux-pro-max), and CI fails if a
-              routed skill is renamed or removed upstream. 18 tests, with the installers
-              smoke-tested on Linux and Windows.
-            </p>
-            <div class="project-tags">
-              <span>Claude Code</span><span>Skills</span><span>Python</span><span>UI design</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/aayushpokhrel1/Design-Pipeline" target="_blank" rel="noopener noreferrer">View code</a>
-            </div>
-          </div>
-        </div>
         <div class="also-item" id="power-automate-flows">
-          <span class="also-num">12</span>
+          <span class="also-num">09</span>
           <div>
             <h3 class="also-title">Power Automate Flows</h3>
             <p class="also-desc">
@@ -611,28 +608,8 @@
             </div>
           </div>
         </div>
-        <div class="also-item" id="wipboard">
-          <span class="also-num">13</span>
-          <div>
-            <h3 class="also-title">wipboard</h3>
-            <p class="also-desc">
-              A board for the repos you forgot about. Every other tracker asks you to type your
-              status in; this one reads it out of git, so it cannot be stale about activity:
-              branch, last commit, uncommitted and unpushed work are all derived on every run,
-              and the only field you ever type is which cycle a project is in. A zero-dependency
-              Python CLI, about 4k lines with 83 tests, plus an optional Cloudflare Worker that
-              publishes the board as a page. Pre-release, not yet on PyPI.
-            </p>
-            <div class="project-tags">
-              <span>Python</span><span>CLI</span><span>Git</span><span>Cloudflare Workers</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/aayushpokhrel1/wipboard" target="_blank" rel="noopener noreferrer">View code</a>
-            </div>
-          </div>
-        </div>
         <div class="also-item" id="stock-price-prediction-lstm">
-          <span class="also-num">14</span>
+          <span class="also-num">10</span>
           <div>
             <h3 class="also-title">Stock Price Prediction (LSTM)</h3>
             <p class="also-desc">

@@ -489,6 +489,21 @@ h2 {
 }
 .project-points li:last-child { margin-bottom: 0; }
 .project-points strong { color: var(--ink); font-weight: 500; }
+/* The stack entry's per-repo rows: a serif name beside one measured line, ruled like the
+   entries themselves. A <dl>, not a list, so the entry still has exactly four <li> points.
+   Each row keeps the id its repo had as an entry of its own, so old links still land. */
+.stack-repos { margin: 0 0 1rem; border-top: 1px solid var(--rule); }
+.stack-repos > div {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 0.2rem 1.2rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 72px;
+}
+.stack-repos dt { font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; }
+.stack-repos dd { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.75; }
+@media (max-width: 580px) { .stack-repos > div { grid-template-columns: 1fr; } }
 .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .project-tags span {
   font-size: 11px;
@@ -530,6 +545,8 @@ h2 {
 }
 /* A gallery with one shot spans the full column instead of leaving a gap. */
 .project-gallery:has(> :only-child) { grid-template-columns: 1fr; }
+/* A wide terminal capture keeps its own shape; the 16:10 crop would cut its columns off. */
+.project-shot.project-shot-wide img { aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 580px) { .project-gallery { grid-template-columns: 1fr; } }
 .project-shot {
   border: 1px solid var(--rule);

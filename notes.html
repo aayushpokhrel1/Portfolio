@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>Field logs · Aayush Pokhrel</title>
-  <meta name="description" content="Fourteen field logs by Aayush Pokhrel: a retired model that beat the wrong baseline, a view with none of its table's row-level security, a benchmark that scored its own failures as its best result, and more."/>
+  <meta name="description" content="Sixteen field logs by Aayush Pokhrel: a retired model that beat the wrong baseline, a view with none of its table's row-level security, a benchmark that scored its own failures as its best result, and more."/>
   <link rel="canonical" href="https://aayushpokhrel1.github.io/Portfolio/notes.html"/>
 
   <!-- Icons & browser chrome -->
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://aayushpokhrel1.github.io/Portfolio/notes.html"/>
   <meta property="og:title" content="Field logs · Aayush Pokhrel"/>
-  <meta property="og:description" content="Fourteen field logs by Aayush Pokhrel: a retired model that beat the wrong baseline, a view with none of its table's row-level security, a benchmark that scored its own failures as its best result, and more."/>
+  <meta property="og:description" content="Sixteen field logs by Aayush Pokhrel: a retired model that beat the wrong baseline, a view with none of its table's row-level security, a benchmark that scored its own failures as its best result, and more."/>
   <meta property="og:image" content="https://aayushpokhrel1.github.io/Portfolio/assets/og-image.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
@@ -25,7 +25,7 @@
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Field logs · Aayush Pokhrel"/>
-  <meta name="twitter:description" content="Fourteen field logs by Aayush Pokhrel: a retired model that beat the wrong baseline, a view with none of its table's row-level security, a benchmark that scored its own failures as its best result, and more."/>
+  <meta name="twitter:description" content="Sixteen field logs by Aayush Pokhrel: a retired model that beat the wrong baseline, a view with none of its table's row-level security, a benchmark that scored its own failures as its best result, and more."/>
   <meta name="twitter:image" content="https://aayushpokhrel1.github.io/Portfolio/assets/og-image.png"/>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -460,6 +460,40 @@
           <span>Security</span><span>Shell</span><span>Python</span>
         </div>
       </article>
+      <article class="note" id="decoy-copies-of-a-skill-broke">
+        <div class="note-meta">
+          <span>Field log · Design Pipeline</span>
+        </div>
+        <h3 class="note-title">Decoy copies of a skill broke the check that guards it</h3>
+        <div class="note-body">
+          <p>
+            Design Pipeline holds no design rules of its own. It routes each finding to
+            someone else's skill, so everything it does depends on those skills still existing
+            under the names it uses. CI clones impeccable, Emil Kowalski's skills and
+            ui-ux-pro-max fresh from upstream on every push and checks that each skill the
+            routing table names is there, and that each impeccable command it calls has its
+            reference file. To find a skill in a cloned repo, the check walked the tree and
+            took the first <code>SKILL.md</code> carrying that name. Upstream impeccable has
+            several: a copy for each agent harness it supports, plus test fixtures named
+            impeccable that have no reference folder at all. Which one came first depended on
+            walk order, and the check picked a fixture.
+          </p>
+          <p>
+            A check that resolves a name by first match, in a tree it does not own, is only as
+            good as whatever the owner happens to keep in that tree. On my machine, with one
+            installed copy of each skill, the bug could not show up at all. It took pointing
+            the check at the real upstream. The fix is a rule about which copy is real: the
+            shallowest <code>SKILL.md</code> per name wins, because a real
+            skill sits at its root and its decoys sit below it, and a test plants a deeper
+            copy and asserts it loses. The same day the walk itself had to change, because
+            from Python 3.13 <code>rglob</code> no longer follows directory symlinks, which is
+            exactly how skills get installed on macOS and Linux.
+          </p>
+        </div>
+        <div class="note-tags">
+          <span>Python</span><span>CI</span><span>Testing</span>
+        </div>
+      </article>
       <article class="note" id="letting-claude-read-my-bet-slips">
         <div class="note-meta">
           <span>Field log · Budgerr</span>
@@ -521,6 +555,38 @@
         </div>
         <div class="note-tags">
           <span>GitHub Apps</span><span>Cloudflare Workers</span><span>CI</span>
+        </div>
+      </article>
+      <article class="note" id="an-option-no-answer-could-reach">
+        <div class="note-meta">
+          <span>Field log · Design Pipeline</span>
+        </div>
+        <h3 class="note-title">An option no answer could reach</h3>
+        <div class="note-body">
+          <p>
+            Design Pipeline recommends one of three levels. Polish fixes the execution,
+            Refresh sharpens the weak sections of a project's design system, and Overhaul
+            replaces it with a new direction. An Overhaul replaces a project's identity, so it
+            is never automatic, and it was only ever recommended in find-a-direction mode. The
+            mode came from the code: a project with a <code>DESIGN.md</code> or chosen tokens
+            was read as having a direction to keep. So on any project that had picked its
+            colours, an Overhaul could only happen if the user asked for one unprompted, and
+            nothing in a run ever prompted it. The flaw surfaced after the first real run, on
+            this site.
+          </p>
+          <p>
+            Tokens in a stylesheet show that someone once chose values. They do not show
+            whether that person still likes them. Whether a person wants to keep their design is a fact only they hold, so the
+            fix was to stop inferring it and ask: every run now opens its questions with
+            whether you like how the project looks, beside screenshots of it, and "something
+            new" switches to finding a direction even when a design system exists. A safety
+            rule, never replace an identity automatically, had become a lock, because
+            the only way past it was a request the tool never invited. A guard that waits for
+            the user to volunteer something is worth checking for whether anything ever asks.
+          </p>
+        </div>
+        <div class="note-tags">
+          <span>Product Design</span><span>UX</span><span>Claude Code</span>
         </div>
       </article>
     </div>

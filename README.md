@@ -39,10 +39,10 @@ Deployment
 - Netlify/Vercel: drag-and-drop the site folder or connect the repository; no build command is needed because this is a static site.
 
 Project structure
-- index.html: the landing page. The hero's claim, a compressed about and experience, 14 project cards, the 14 field log titles, contact
+- index.html: the landing page. The hero's claim, a compressed about and experience, 10 project cards, the 16 field log titles, contact
 - experience.html: all six roles in full, what the UDRI research turned into, and education
-- work.html: the 8 full project entries and the 6 compact "Also" entries
-- notes.html: the 14 field logs in full
+- work.html: the 8 full project entries and the 2 compact "Also" entries
+- notes.html: the 16 field logs in full
 - styles.css, site.js: all CSS and all JS, shared by the four pages
 - DESIGN.md: the visual system (palette, type, components, motion tokens)
 - scripts/check_shape.py: the shape checker; run it after editing a page

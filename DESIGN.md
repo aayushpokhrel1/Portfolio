@@ -160,7 +160,7 @@ One centred column, `max-width: 720px`, side padding `max(2rem, safe-area inset)
 
 Responsive points: the nav becomes a "Menu" drawer at 600px; the hero spec strip and the hero buttons become two columns at 580px.
 
-A `work.html` entry reads lead, four points, gallery, tags, links, in that order: what the project is comes before what it looks like.
+A `work.html` entry reads lead, four points, gallery, tags, links, in that order: what the project is comes before what it looks like. The one entry that groups several repos (the Claude Code stack) adds a ruled list of them between the points and the gallery: a serif name beside one measured line per repo.
 
 ## Elevation & Depth
 
@@ -181,7 +181,7 @@ Square, ruled, quiet: hairline borders, no radius, no shadow, emphasis by invers
 - **Shape:** square (0 radius), 1px border, mono 12px uppercase with 0.1em tracking, padding 0.6rem 1.4rem.
 - **Default:** ink border and text on paper; hover inverts to ink fill with paper text.
 - **Ghost:** Rule border, Graphite text; hover brings the border and text to ink.
-- **On ink (hero):** one primary per surface, filled Paper with ink text, hover to Sage. The rest are ghost (translucent paper border). The hero has exactly one primary: "13 projects".
+- **On ink (hero):** one primary per surface, filled Paper with ink text, hover to Sage. The rest are ghost (translucent paper border). The hero has exactly one primary: "10 projects".
 - **Press:** `scale(0.97)` while pressed, 160ms.
 - **Phone:** hero buttons sit in an even 2x2 grid; a wrapped label stretches its row-mate to the same height.
 
