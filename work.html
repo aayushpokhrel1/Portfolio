@@ -179,319 +179,8 @@
         </div>
       </div>
 
-      <div class="project" id="ai-inventory-management-system">
-        <span class="project-num">02</span>
-        <div>
-          <h3 class="project-title">AI Inventory Management System</h3>
-          <p class="project-desc">
-            A senior design team project: real-time warehouse item tracking, built by
-            integrating a TensorFlow image-recognition model with a Node.js REST API and a
-            PostgreSQL schema with user authentication, alongside a Gazebo simulation routing
-            a robot between aisles over ROS2. About 4.6k lines across detector, API
-            and simulation.
-          </p>
-          <ul class="project-points">
-            <li>
-              <strong>My part</strong> was the model integration layer: the seam where the
-              recognition output became records the API and database could act on.
-            </li>
-            <li>
-              Ran system-wide integration and performance testing across the whole stack,
-              which is where the interesting failures lived rather than inside any one
-              component.
-            </li>
-            <li>
-              Modeled item flow through the recognition pipeline in a real-time warehouse
-              simulation to measure tracking accuracy and latency at scale, rather than only
-              on held-out images.
-            </li>
-            <li>
-              An operations console surfaces stock levels, category distribution, weekly
-              activity and a low-stock table for the people actually running the floor.
-            </li>
-          </ul>
-          <div class="project-gallery">
-            <figure class="project-shot">
-              <a class="shot-link" href="assets/01-Inventory_Dashboard.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/01-Inventory_Dashboard.png" alt="Warehouse inventory operations dashboard showing total items and units, top items by quantity, weekly activity, category distribution, and a low-stock table." loading="lazy" decoding="async"/>
-              </a>
-              <figcaption>Operations console, inventory overview</figcaption>
-            </figure>
-            <figure class="project-shot">
-              <a class="shot-link" href="assets/01-Simulation.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/01-Simulation.png" alt="Gazebo warehouse simulation alongside a live object-detection feed and ROS2 navigation logs routing a robot between aisles." loading="lazy" decoding="async"/>
-              </a>
-              <figcaption>Warehouse simulation, live detection</figcaption>
-            </figure>
-          </div>
-          <div class="project-tags">
-            <span>Python</span><span>TensorFlow</span><span>Computer Vision</span>
-            <span>Node.js</span><span>PostgreSQL</span><span>REST APIs</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/sabaldahal/Senior-Design" target="_blank" rel="noopener noreferrer">View code</a>
-            <span class="project-note">Team project</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project" id="playstat-market-ranked-parlay-builder">
-        <span class="project-num">03</span>
-        <div>
-          <h3 class="project-title">Playstat: Market-Ranked Parlay Builder</h3>
-          <p class="project-desc">
-            A market-ranked parlay builder on a paper ledger, live daily for MLB. It ranks
-            legs by the de-vigged market price rather than by a model, searching for the
-            combination of favourites that reaches a payout target with the highest chance of
-            hitting: the least-bad combination, not a winner.
-          </p>
-          <ul class="project-points">
-            <li>
-              <strong>There is no prediction model, deliberately.</strong> I built an XGBoost
-              stack with negative-binomial outputs and conformal calibration, graded it against
-              de-vigged market lines rather than raw outcomes, found the edge was already priced
-              in, and deleted it.
-            </li>
-            <li>
-              <strong>It states its own negative expected value.</strong> The builder is
-              structurally negative-EV by arithmetic rather than by bad luck, and every number
-              it reports carries that caveat.
-            </li>
-            <li>
-              Ingests games, box scores and sportsbook lines, shops each leg across six books
-              for the best price, and rebuilds a higher-confidence card once lineups post so
-              legs that would void are cut. Three price snapshots a day make closing-line
-              movement measurable.
-            </li>
-            <li>
-              FastAPI, PostgreSQL and Next.js over roughly 12.3k lines of Python, with about
-              440 pytest cases and GitHub Actions CI. MLB is live; five more leagues are built
-              and gated behind paid data or their season.
-            </li>
-          </ul>
-          <div class="project-gallery">
-            <figure class="project-shot">
-              <a class="shot-link" href="assets/02-ParlayBuilder.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/02-ParlayBuilder.png" alt="Playstat parlay builder listing tonight's low-risk parlays with model hit probabilities and payout multipliers for each card." loading="lazy" decoding="async"/>
-              </a>
-              <figcaption>Parlay builder, tonight's slate</figcaption>
-            </figure>
-            <figure class="project-shot">
-              <a class="shot-link" href="assets/02-DataAnalytics.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/02-DataAnalytics.png" alt="Playstat model backtest table showing record, unit profit, and ROI broken down by bet segment and multiplier, with paper line-movement stats." loading="lazy" decoding="async"/>
-              </a>
-              <figcaption>Model backtest, ROI by segment</figcaption>
-            </figure>
-          </div>
-          <div class="project-tags">
-            <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
-            <span>Next.js</span><span>Optimization</span><span>CI/CD</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/aayushpokhrel1/Playstat" target="_blank" rel="noopener noreferrer">View code</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project" id="budgerr">
-        <span class="project-num">04</span>
-        <div>
-          <h3 class="project-title">Budgerr</h3>
-          <p class="project-desc">
-            A full-stack personal finance platform: a FastAPI and PostgreSQL backend serving
-            Next.js web and React Native (Expo) mobile clients, using the Plaid API for
-            automated transaction sync. About 12k lines across three repositories.
-          </p>
-          <ul class="project-points">
-            <li>
-              An envelope-budgeting engine with category limits, threshold alerts and trend
-              analysis, plus recurring-charge and price-hike detection via custom clustering.
-            </li>
-            <li>
-              <strong>A vision model reads bet slips but never saves them.</strong> Uploading a
-              screenshot returns structured fields that pre-fill the entry form for me to
-              correct and submit; the feature returns 501 until a key is set, so it is inert
-              rather than half-wired.
-            </li>
-            <li>
-              Deployed with Docker Compose, API-key authentication and encrypted nightly
-              backups, after a deploy-prep audit found FastAPI's own generated docs routes
-              sitting outside the global auth dependency.
-            </li>
-            <li>
-              108 tests across the backend and web client, with GitHub Actions CI on all three
-              repositories.
-            </li>
-          </ul>
-          <div class="project-gallery">
-            <figure class="project-shot">
-              <a class="shot-link" href="assets/03-WebDashboard.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/03-WebDashboard.png" alt="Budgerr web dashboard showing monthly betting and category budgets with progress bars and a list of recent logged bets." loading="lazy" decoding="async"/>
-              </a>
-              <figcaption>Web dashboard, monthly budgets</figcaption>
-            </figure>
-            <figure class="project-shot">
-              <a class="shot-link" href="assets/03-MobileDashboard.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/03-MobileDashboard.png" alt="Budgerr mobile budget view with net bet profit, bank cash flow, and recurring-charge summaries above a bottom tab bar for Budget, Tonight, Accounts, Transactions, and Analytics." loading="lazy" decoding="async"/>
-              </a>
-              <figcaption>React Native mobile client</figcaption>
-            </figure>
-          </div>
-          <div class="project-tags">
-            <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
-            <span>React Native</span><span>Next.js</span><span>Plaid</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/aayushpokhrel1/Budgerr" target="_blank" rel="noopener noreferrer">View code</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project" id="chess-coach-from-scratch-engine">
-        <span class="project-num">05</span>
-        <div>
-          <h3 class="project-title">Chess Coach + From-Scratch Engine</h3>
-          <p class="project-desc">
-            Two tracks that meet at the UCI protocol: a chess engine written from scratch in
-            C++ (about 3.3k lines, no chess libraries) and a beginner-focused coaching site
-            that imports your games, flags the blunders and explains them in plain language.
-          </p>
-          <ul class="project-points">
-            <li>
-              <strong>Correctness before speed.</strong> Move generation is proven by perft
-              against published node counts on three reference positions, and perft stayed
-              unchanged through every optimization as the gate that nothing had broken.
-            </li>
-            <li>
-              <strong>A depth-6 search went from about 24 seconds to 0.35, roughly 68x.</strong>
-              A transposition table, killer and history ordering, null-move pruning, late move
-              reductions, aspiration windows (about 44% fewer nodes at depth 7+) and magic
-              bitboards, each toggle-guarded and proven exact.
-            </li>
-            <li>
-              <strong>Evaluation terms are A/B tested before they ship.</strong> Passed pawns
-              measured +31 Elo, rooks on open files +24, the phased king +38, at 95 to 98%
-              likelihood of superiority. Three plausible terms were dropped for failing to show
-              a confident gain.
-            </li>
-            <li>
-              <strong>It runs in the browser.</strong> The engine compiles to WebAssembly in a
-              Web Worker and is the opponent you play, at levels calibrated against Stockfish
-              (about 1190, 1520 and 1660 Elo). Stockfish stays the analyst, because mine is not
-              yet fast enough for depth-12 analysis.
-            </li>
-          </ul>
-          <div class="project-gallery">
-            <figure class="project-shot">
-              <a class="shot-link" href="assets/05-ChessCoach.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/05-ChessCoach.png" alt="Chess Coach landing page reading 'Find out what you actually did wrong' beside a starting chess position, with buttons to play the engine or analyze a game." loading="lazy" decoding="async"/>
-              </a>
-              <figcaption>Play the engine, or paste a game</figcaption>
-            </figure>
-          </div>
-          <div class="project-tags">
-            <span>C++</span><span>WebAssembly</span><span>CMake</span>
-            <span>Search &amp; Evaluation</span><span>Bitboards</span><span>UCI</span>
-          </div>
-          <div class="project-links">
-            <a href="https://chess-coach.aayus-pok.workers.dev" target="_blank" rel="noopener noreferrer">Live demo</a>
-            <a href="https://github.com/aayushpokhrel1/Chess_Coach" target="_blank" rel="noopener noreferrer">View code</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project" id="rag-over-sec-10-k-filings">
-        <span class="project-num">06</span>
-        <div>
-          <h3 class="project-title">RAG over SEC 10-K Filings</h3>
-          <p class="project-desc">
-            A retrieval-augmented generation app that answers questions about public companies'
-            annual reports, built from first principles with no RAG framework so that every
-            layer is understood: EDGAR loading, HTML parsing by 10-K Item, chunking, embeddings,
-            vector search, prompt assembly and generation.
-          </p>
-          <ul class="project-points">
-            <li>
-              The corpus is the latest 10-Ks for Apple, Microsoft, NVIDIA and Alphabet, pulled
-              live from SEC EDGAR and chunked at 1,200 characters with 150 of overlap.
-            </li>
-            <li>
-              Local BGE-small embeddings (384-dimensional) stored in PostgreSQL with pgvector,
-              so retrieval runs with no embedding API and no per-query cost.
-            </li>
-            <li>
-              <strong>Every answer is citable.</strong> Each chunk keeps its company, fiscal
-              year, 10-K Item, section title and source URL, which becomes the citation on the
-              generated answer.
-            </li>
-            <li>
-              <strong>A built-in evaluation suite rather than a vibe check.</strong> A labeled
-              12-question gold set scores retrieval on hit-rate, MRR, recall and graded nDCG,
-              with an optional LLM-as-judge pass rating faithfulness and relevance. The eval is
-              also what surfaced the retrieval gaps now on the roadmap.
-            </li>
-          </ul>
-          <div class="project-tags">
-            <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
-            <span>pgvector</span><span>Embeddings</span><span>RAG</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/aayushpokhrel1/sec-10k-rag" target="_blank" rel="noopener noreferrer">View code</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project" id="dna-computing-and-storage-three-papers">
-        <span class="project-num">07</span>
-        <div>
-          <h3 class="project-title">DNA Computing &amp; Storage: Three Papers</h3>
-          <p class="project-desc">
-            Three repositories extending my research at the University of Dayton Research
-            Institute, each a runnable, tested codebase behind a manuscript. The framing is
-            deliberate throughout: the contribution is a measurable framework, never a headline
-            verdict that DNA beats silicon.
-          </p>
-          <ul class="project-points">
-            <li>
-              <strong>Neural surrogates for DNA hole transport.</strong> A validated
-              tight-binding solver, batched over an entire parameter sweep for about 440x over
-              the naive RK4 baseline on CPU and 2,300x on GPU while staying exact to 2.5e-14.
-              PyTorch surrogates then replace it at about 1.7% mean error and 233x its speed.
-            </li>
-            <li>
-              <strong>Molecular-electronic memory against silicon.</strong> Five device-level
-              metrics defined so they apply to both a DNA element and a resistive silicon cell,
-              computed from that solver and placed beside cited RRAM, PCM and MRAM figures with
-              a strict split between what is modeled and what is measured.
-            </li>
-            <li>
-              <strong>A constraint-aware DNA data-storage codec.</strong> Two base codecs and
-              two error-correction families across a simulated synthesis and sequencing channel,
-              reaching 1.498 bits per nucleotide at 4% redundancy, between the published Grass
-              and Erlich anchors, and recovering a 92 kB file exactly through 1% dropout.
-            </li>
-            <li>
-              <strong>Two results corrected my own hypotheses.</strong> Reed-Solomon beats
-              fountain coding at fixed redundancy, so fountain's real advantage is ratelessness
-              rather than erasure efficiency; and the insertion-deletion layer only works over an
-              error-localized base codec.
-            </li>
-          </ul>
-          <div class="project-tags">
-            <span>Python</span><span>NumPy</span><span>PyTorch</span>
-            <span>Quantum Simulation</span><span>Coding Theory</span><span>LaTeX</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/aayushpokhrel1/dna-quantum-surrogates" target="_blank" rel="noopener noreferrer">Surrogates</a>
-            <a href="https://github.com/aayushpokhrel1/dna-vs-silicon-memory" target="_blank" rel="noopener noreferrer">Memory comparison</a>
-            <a href="https://github.com/aayushpokhrel1/dna-data-storage" target="_blank" rel="noopener noreferrer">Storage codec</a>
-            <span class="project-note">Manuscripts drafted</span>
-          </div>
-        </div>
-      </div>
-
       <div class="project" id="claude-code-stack">
-        <span class="project-num">08</span>
+        <span class="project-num">02</span>
         <div>
           <h3 class="project-title">A Claude Code Stack: Five Public Tools</h3>
           <p class="project-desc">
@@ -584,6 +273,317 @@
             <a href="https://github.com/aayushpokhrel1/delegation-pipeline/blob/master/bench/RESULTS.md" target="_blank" rel="noopener noreferrer">The benchmark</a>
             <a href="https://pypi.org/project/wipboard/" target="_blank" rel="noopener noreferrer">wipboard on PyPI</a>
             <a href="notes.html#decoy-copies-of-a-skill-broke">Field logs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project" id="ai-inventory-management-system">
+        <span class="project-num">03</span>
+        <div>
+          <h3 class="project-title">AI Inventory Management System</h3>
+          <p class="project-desc">
+            A senior design team project: real-time warehouse item tracking, built by
+            integrating a TensorFlow image-recognition model with a Node.js REST API and a
+            PostgreSQL schema with user authentication, alongside a Gazebo simulation routing
+            a robot between aisles over ROS2. About 4.6k lines across detector, API
+            and simulation.
+          </p>
+          <ul class="project-points">
+            <li>
+              <strong>My part</strong> was the model integration layer: the seam where the
+              recognition output became records the API and database could act on.
+            </li>
+            <li>
+              Ran system-wide integration and performance testing across the whole stack,
+              which is where the interesting failures lived rather than inside any one
+              component.
+            </li>
+            <li>
+              Modeled item flow through the recognition pipeline in a real-time warehouse
+              simulation to measure tracking accuracy and latency at scale, rather than only
+              on held-out images.
+            </li>
+            <li>
+              An operations console surfaces stock levels, category distribution, weekly
+              activity and a low-stock table for the people actually running the floor.
+            </li>
+          </ul>
+          <div class="project-gallery">
+            <figure class="project-shot">
+              <a class="shot-link" href="assets/01-Inventory_Dashboard.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/01-Inventory_Dashboard.png" alt="Warehouse inventory operations dashboard showing total items and units, top items by quantity, weekly activity, category distribution, and a low-stock table." loading="lazy" decoding="async"/>
+              </a>
+              <figcaption>Operations console, inventory overview</figcaption>
+            </figure>
+            <figure class="project-shot">
+              <a class="shot-link" href="assets/01-Simulation.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/01-Simulation.png" alt="Gazebo warehouse simulation alongside a live object-detection feed and ROS2 navigation logs routing a robot between aisles." loading="lazy" decoding="async"/>
+              </a>
+              <figcaption>Warehouse simulation, live detection</figcaption>
+            </figure>
+          </div>
+          <div class="project-tags">
+            <span>Python</span><span>TensorFlow</span><span>Computer Vision</span>
+            <span>Node.js</span><span>PostgreSQL</span><span>REST APIs</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/sabaldahal/Senior-Design" target="_blank" rel="noopener noreferrer">View code</a>
+            <span class="project-note">Team project</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project" id="playstat-market-ranked-parlay-builder">
+        <span class="project-num">04</span>
+        <div>
+          <h3 class="project-title">Playstat: Market-Ranked Parlay Builder</h3>
+          <p class="project-desc">
+            A market-ranked parlay builder on a paper ledger, live daily for MLB. It ranks
+            legs by the de-vigged market price rather than by a model, searching for the
+            combination of favourites that reaches a payout target with the highest chance of
+            hitting: the least-bad combination, not a winner.
+          </p>
+          <ul class="project-points">
+            <li>
+              <strong>There is no prediction model, deliberately.</strong> I built an XGBoost
+              stack with negative-binomial outputs and conformal calibration, graded it against
+              de-vigged market lines rather than raw outcomes, found the edge was already priced
+              in, and deleted it.
+            </li>
+            <li>
+              <strong>It states its own negative expected value.</strong> The builder is
+              structurally negative-EV by arithmetic rather than by bad luck, and every number
+              it reports carries that caveat.
+            </li>
+            <li>
+              Ingests games, box scores and sportsbook lines, shops each leg across six books
+              for the best price, and rebuilds a higher-confidence card once lineups post so
+              legs that would void are cut. Three price snapshots a day make closing-line
+              movement measurable.
+            </li>
+            <li>
+              FastAPI, PostgreSQL and Next.js over roughly 12.3k lines of Python, with about
+              440 pytest cases and GitHub Actions CI. MLB is live; five more leagues are built
+              and gated behind paid data or their season.
+            </li>
+          </ul>
+          <div class="project-gallery">
+            <figure class="project-shot">
+              <a class="shot-link" href="assets/02-ParlayBuilder.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/02-ParlayBuilder.png" alt="Playstat parlay builder listing tonight's low-risk parlays with model hit probabilities and payout multipliers for each card." loading="lazy" decoding="async"/>
+              </a>
+              <figcaption>Parlay builder, tonight's slate</figcaption>
+            </figure>
+            <figure class="project-shot">
+              <a class="shot-link" href="assets/02-DataAnalytics.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/02-DataAnalytics.png" alt="Playstat model backtest table showing record, unit profit, and ROI broken down by bet segment and multiplier, with paper line-movement stats." loading="lazy" decoding="async"/>
+              </a>
+              <figcaption>Model backtest, ROI by segment</figcaption>
+            </figure>
+          </div>
+          <div class="project-tags">
+            <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
+            <span>Next.js</span><span>Optimization</span><span>CI/CD</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aayushpokhrel1/Playstat" target="_blank" rel="noopener noreferrer">View code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project" id="budgerr">
+        <span class="project-num">05</span>
+        <div>
+          <h3 class="project-title">Budgerr</h3>
+          <p class="project-desc">
+            A full-stack personal finance platform: a FastAPI and PostgreSQL backend serving
+            Next.js web and React Native (Expo) mobile clients, using the Plaid API for
+            automated transaction sync. About 12k lines across three repositories.
+          </p>
+          <ul class="project-points">
+            <li>
+              An envelope-budgeting engine with category limits, threshold alerts and trend
+              analysis, plus recurring-charge and price-hike detection via custom clustering.
+            </li>
+            <li>
+              <strong>A vision model reads bet slips but never saves them.</strong> Uploading a
+              screenshot returns structured fields that pre-fill the entry form for me to
+              correct and submit; the feature returns 501 until a key is set, so it is inert
+              rather than half-wired.
+            </li>
+            <li>
+              Deployed with Docker Compose, API-key authentication and encrypted nightly
+              backups, after a deploy-prep audit found FastAPI's own generated docs routes
+              sitting outside the global auth dependency.
+            </li>
+            <li>
+              108 tests across the backend and web client, with GitHub Actions CI on all three
+              repositories.
+            </li>
+          </ul>
+          <div class="project-gallery">
+            <figure class="project-shot">
+              <a class="shot-link" href="assets/03-WebDashboard.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/03-WebDashboard.png" alt="Budgerr web dashboard showing monthly betting and category budgets with progress bars and a list of recent logged bets." loading="lazy" decoding="async"/>
+              </a>
+              <figcaption>Web dashboard, monthly budgets</figcaption>
+            </figure>
+            <figure class="project-shot">
+              <a class="shot-link" href="assets/03-MobileDashboard.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/03-MobileDashboard.png" alt="Budgerr mobile budget view with net bet profit, bank cash flow, and recurring-charge summaries above a bottom tab bar for Budget, Tonight, Accounts, Transactions, and Analytics." loading="lazy" decoding="async"/>
+              </a>
+              <figcaption>React Native mobile client</figcaption>
+            </figure>
+          </div>
+          <div class="project-tags">
+            <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
+            <span>React Native</span><span>Next.js</span><span>Plaid</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aayushpokhrel1/Budgerr" target="_blank" rel="noopener noreferrer">View code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project" id="chess-coach-from-scratch-engine">
+        <span class="project-num">06</span>
+        <div>
+          <h3 class="project-title">Chess Coach + From-Scratch Engine</h3>
+          <p class="project-desc">
+            Two tracks that meet at the UCI protocol: a chess engine written from scratch in
+            C++ (about 3.3k lines, no chess libraries) and a beginner-focused coaching site
+            that imports your games, flags the blunders and explains them in plain language.
+          </p>
+          <ul class="project-points">
+            <li>
+              <strong>Correctness before speed.</strong> Move generation is proven by perft
+              against published node counts on three reference positions, and perft stayed
+              unchanged through every optimization as the gate that nothing had broken.
+            </li>
+            <li>
+              <strong>A depth-6 search went from about 24 seconds to 0.35, roughly 68x.</strong>
+              A transposition table, killer and history ordering, null-move pruning, late move
+              reductions, aspiration windows (about 44% fewer nodes at depth 7+) and magic
+              bitboards, each toggle-guarded and proven exact.
+            </li>
+            <li>
+              <strong>Evaluation terms are A/B tested before they ship.</strong> Passed pawns
+              measured +31 Elo, rooks on open files +24, the phased king +38, at 95 to 98%
+              likelihood of superiority. Three plausible terms were dropped for failing to show
+              a confident gain.
+            </li>
+            <li>
+              <strong>It runs in the browser.</strong> The engine compiles to WebAssembly in a
+              Web Worker and is the opponent you play, at levels calibrated against Stockfish
+              (about 1190, 1520 and 1660 Elo). Stockfish stays the analyst, because mine is not
+              yet fast enough for depth-12 analysis.
+            </li>
+          </ul>
+          <div class="project-gallery">
+            <figure class="project-shot">
+              <a class="shot-link" href="assets/05-ChessCoach.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/05-ChessCoach.png" alt="Chess Coach landing page reading 'Find out what you actually did wrong' beside a starting chess position, with buttons to play the engine or analyze a game." loading="lazy" decoding="async"/>
+              </a>
+              <figcaption>Play the engine, or paste a game</figcaption>
+            </figure>
+          </div>
+          <div class="project-tags">
+            <span>C++</span><span>WebAssembly</span><span>CMake</span>
+            <span>Search &amp; Evaluation</span><span>Bitboards</span><span>UCI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://chess-coach.aayus-pok.workers.dev" target="_blank" rel="noopener noreferrer">Live demo</a>
+            <a href="https://github.com/aayushpokhrel1/Chess_Coach" target="_blank" rel="noopener noreferrer">View code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project" id="rag-over-sec-10-k-filings">
+        <span class="project-num">07</span>
+        <div>
+          <h3 class="project-title">RAG over SEC 10-K Filings</h3>
+          <p class="project-desc">
+            A retrieval-augmented generation app that answers questions about public companies'
+            annual reports, built from first principles with no RAG framework so that every
+            layer is understood: EDGAR loading, HTML parsing by 10-K Item, chunking, embeddings,
+            vector search, prompt assembly and generation.
+          </p>
+          <ul class="project-points">
+            <li>
+              The corpus is the latest 10-Ks for Apple, Microsoft, NVIDIA and Alphabet, pulled
+              live from SEC EDGAR and chunked at 1,200 characters with 150 of overlap.
+            </li>
+            <li>
+              Local BGE-small embeddings (384-dimensional) stored in PostgreSQL with pgvector,
+              so retrieval runs with no embedding API and no per-query cost.
+            </li>
+            <li>
+              <strong>Every answer is citable.</strong> Each chunk keeps its company, fiscal
+              year, 10-K Item, section title and source URL, which becomes the citation on the
+              generated answer.
+            </li>
+            <li>
+              <strong>A built-in evaluation suite rather than a vibe check.</strong> A labeled
+              12-question gold set scores retrieval on hit-rate, MRR, recall and graded nDCG,
+              with an optional LLM-as-judge pass rating faithfulness and relevance. The eval is
+              also what surfaced the retrieval gaps now on the roadmap.
+            </li>
+          </ul>
+          <div class="project-tags">
+            <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
+            <span>pgvector</span><span>Embeddings</span><span>RAG</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aayushpokhrel1/sec-10k-rag" target="_blank" rel="noopener noreferrer">View code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project" id="dna-computing-and-storage-three-papers">
+        <span class="project-num">08</span>
+        <div>
+          <h3 class="project-title">DNA Computing &amp; Storage: Three Papers</h3>
+          <p class="project-desc">
+            Three repositories extending my research at the University of Dayton Research
+            Institute, each a runnable, tested codebase behind a manuscript. The framing is
+            deliberate throughout: the contribution is a measurable framework, never a headline
+            verdict that DNA beats silicon.
+          </p>
+          <ul class="project-points">
+            <li>
+              <strong>Neural surrogates for DNA hole transport.</strong> A validated
+              tight-binding solver, batched over an entire parameter sweep for about 440x over
+              the naive RK4 baseline on CPU and 2,300x on GPU while staying exact to 2.5e-14.
+              PyTorch surrogates then replace it at about 1.7% mean error and 233x its speed.
+            </li>
+            <li>
+              <strong>Molecular-electronic memory against silicon.</strong> Five device-level
+              metrics defined so they apply to both a DNA element and a resistive silicon cell,
+              computed from that solver and placed beside cited RRAM, PCM and MRAM figures with
+              a strict split between what is modeled and what is measured.
+            </li>
+            <li>
+              <strong>A constraint-aware DNA data-storage codec.</strong> Two base codecs and
+              two error-correction families across a simulated synthesis and sequencing channel,
+              reaching 1.498 bits per nucleotide at 4% redundancy, between the published Grass
+              and Erlich anchors, and recovering a 92 kB file exactly through 1% dropout.
+            </li>
+            <li>
+              <strong>Two results corrected my own hypotheses.</strong> Reed-Solomon beats
+              fountain coding at fixed redundancy, so fountain's real advantage is ratelessness
+              rather than erasure efficiency; and the insertion-deletion layer only works over an
+              error-localized base codec.
+            </li>
+          </ul>
+          <div class="project-tags">
+            <span>Python</span><span>NumPy</span><span>PyTorch</span>
+            <span>Quantum Simulation</span><span>Coding Theory</span><span>LaTeX</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/aayushpokhrel1/dna-quantum-surrogates" target="_blank" rel="noopener noreferrer">Surrogates</a>
+            <a href="https://github.com/aayushpokhrel1/dna-vs-silicon-memory" target="_blank" rel="noopener noreferrer">Memory comparison</a>
+            <a href="https://github.com/aayushpokhrel1/dna-data-storage" target="_blank" rel="noopener noreferrer">Storage codec</a>
+            <span class="project-note">Manuscripts drafted</span>
           </div>
         </div>
       </div>
