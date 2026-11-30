@@ -46,7 +46,8 @@ Project structure
 - styles.css, site.js: all CSS and all JS, shared by the four pages
 - DESIGN.md: the visual system (palette, type, components, motion tokens)
 - scripts/check_shape.py: the shape checker; run it after editing a page
-- docs/superpowers/specs/: the design of a change, written before building it
+- docs/superpowers/specs/ and plans/: the design of a change, written before building it, and its task plan
+- chess/index.html: a redirect to the Chess Coach Worker, for LinkedIn, which refuses *.workers.dev links
 - assets/: project screenshots, favicon, Open Graph image, and resume PDF (Pokhrel_Aayush_Resume_2026.pdf)
 - CLAUDE.md: where things are written down, and the conventions for updating them
 - LICENSE: MIT

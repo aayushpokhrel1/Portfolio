@@ -14,7 +14,8 @@ Personal portfolio site.
 | `styles.css` | All CSS for all four pages. **One copy on purpose**: a copy per page drifts, and drift is what causes wrong work. |
 | `DESIGN.md` | The visual system: palette, type, layout, components and motion tokens, in impeccable's format. Read it before changing how anything looks or moves. |
 | `site.js` | All JS for all four pages: the reveal, the nav drawer, the lightbox, the scroll spy, the copy button. Same reason. |
-| `docs/superpowers/specs/` | The design of a change, written before building it. The three-page split is `2026-11-07-three-page-split-design.md`. |
+| `docs/superpowers/specs/` | The design of a change, written before building it. The three-page split is `2026-11-07-three-page-split-design.md`. Its task plan, when there is one, goes in `docs/superpowers/plans/`. |
+| `chess/index.html` | A redirect stub to the Chess Coach Worker for LinkedIn, which refuses `*.workers.dev` links. Its own comment says why it is JavaScript and not a meta refresh. |
 
 Still no build step and no package manager. Four hand-authored pages, one stylesheet, one
 script, served as files.
