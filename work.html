@@ -208,10 +208,10 @@
               writer because note text on a command line once got executed.
             </li>
             <li>
-              <strong>Four install the same way,</strong> with a bash script and a PowerShell
-              script per repo; Knowledge's and Design Pipeline's installers run for real in CI on
-              Linux and Windows. wipboard installs from PyPI instead, with <code>uv</code> or
-              <code>pipx</code>.
+              <strong>One command installs all five.</strong> The stack repo clones or pulls each
+              tool and runs that tool's own bash or PowerShell installer, never a copy of it, and
+              its CI runs the whole install on Linux and Windows. wipboard comes from PyPI, with
+              <code>uv</code> or <code>pipx</code>.
             </li>
           </ul>
           <dl class="stack-repos">
@@ -270,6 +270,7 @@
             <span>Tailscale</span><span>Obsidian</span><span>PyPI</span>
           </div>
           <div class="project-links">
+            <a href="https://github.com/aayushpokhrel1/claude-code-stack" target="_blank" rel="noopener noreferrer">The stack and its installer</a>
             <a href="https://github.com/aayushpokhrel1/delegation-pipeline/blob/master/bench/RESULTS.md" target="_blank" rel="noopener noreferrer">The benchmark</a>
             <a href="https://pypi.org/project/wipboard/" target="_blank" rel="noopener noreferrer">wipboard on PyPI</a>
             <a href="notes.html#decoy-copies-of-a-skill-broke">Field logs</a>
